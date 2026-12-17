@@ -136,7 +136,36 @@ const TRANSLATIONS = {
     "footer.rights": "Tutti i diritti riservati",
     "footer.developedBy": "Sito sviluppato da",
 
-    "banner.vacation": "Studio chiuso dal 22 al 28 settembre. Gli ultimi posti prima della chiusura vanno in fretta: prenota ora il tuo appuntamento — scrivici o chiamaci!"
+    "banner.vacation": "Studio chiuso dal 22 al 28 settembre. Gli ultimi posti prima della chiusura vanno in fretta: prenota ora il tuo appuntamento — scrivici o chiamaci!",
+
+    "xmas.label": "Buoni regalo di Natale",
+    "xmas.banner": "Buoni regalo di Natale: il valore lo scegli tu!",
+    "xmas.bannerCta": "Scopri",
+    "xmas.close": "Chiudi",
+
+    "gift.eyebrow": "Speciale Natale",
+    "gift.titleA": "Buoni",
+    "gift.titleB": "regalo",
+    "gift.lead": "Il regalo di Natale che lascia il segno.",
+    "gift.text": "Regala un tatuaggio o un piercing da Ondus: il valore del buono lo scegli tu, senza vincoli. Chi lo riceve decide cosa farsi, al resto pensiamo noi.",
+    "gift.f1": "Valore a tua scelta, senza vincoli",
+    "gift.f2": "Valido per tatuaggi o piercing",
+    "gift.f3": "Buono a tema natalizio, pronto da mettere sotto l'albero",
+    "gift.order": "Ordina su WhatsApp",
+    "gift.insta": "Scrivici su Instagram",
+    "gift.waText": "Ciao Ondus! Vorrei un buono regalo di Natale 🎁",
+    "gift.countdown": "Natale è tra",
+    "gift.days": "giorni",
+    "gift.hours": "ore",
+    "gift.minutes": "min",
+    "gift.seconds": "sec",
+    "gift.cardTitle": "Buono regalo",
+    "gift.cardRibbon": "Per tatuaggi o piercing",
+    "gift.cardChoice": "Valore a tua scelta",
+    "gift.cardLabel": "Buono regalo di Natale Ondus Tattoo per tatuaggi o piercing, valore a tua scelta",
+    "gift.popupTitle": "Il regalo di Natale che lascia il segno",
+    "gift.popupText": "Regala un tatuaggio o un piercing: il valore del buono lo scegli tu.",
+    "gift.popupMore": "Scopri di più"
   },
 
   en: {
@@ -271,7 +300,36 @@ const TRANSLATIONS = {
     "footer.rights": "All rights reserved",
     "footer.developedBy": "Website developed by",
 
-    "banner.vacation": "Studio closed from September 22 to 28. The last slots before the closure go fast: book your appointment now — write or call us!"
+    "banner.vacation": "Studio closed from September 22 to 28. The last slots before the closure go fast: book your appointment now — write or call us!",
+
+    "xmas.label": "Christmas gift vouchers",
+    "xmas.banner": "Christmas gift vouchers: you choose the amount!",
+    "xmas.bannerCta": "Discover",
+    "xmas.close": "Close",
+
+    "gift.eyebrow": "Christmas special",
+    "gift.titleA": "Gift",
+    "gift.titleB": "vouchers",
+    "gift.lead": "The Christmas gift that leaves a mark.",
+    "gift.text": "Give a tattoo or a piercing at Ondus: you choose the voucher's amount, no strings attached. Whoever gets it decides what to have done, and we take care of the rest.",
+    "gift.f1": "Any amount you like, no strings attached",
+    "gift.f2": "Valid for tattoos or piercings",
+    "gift.f3": "Christmas-themed voucher, ready to go under the tree",
+    "gift.order": "Order on WhatsApp",
+    "gift.insta": "Message us on Instagram",
+    "gift.waText": "Hi Ondus! I'd like a Christmas gift voucher 🎁",
+    "gift.countdown": "Christmas is in",
+    "gift.days": "days",
+    "gift.hours": "hrs",
+    "gift.minutes": "min",
+    "gift.seconds": "sec",
+    "gift.cardTitle": "Gift voucher",
+    "gift.cardRibbon": "For tattoos or piercings",
+    "gift.cardChoice": "Any amount you like",
+    "gift.cardLabel": "Ondus Tattoo Christmas gift voucher for tattoos or piercings, any amount you like",
+    "gift.popupTitle": "The Christmas gift that leaves a mark",
+    "gift.popupText": "Give a tattoo or a piercing: you choose the voucher's amount.",
+    "gift.popupMore": "Find out more"
   },
 
   de: {
@@ -406,7 +464,36 @@ const TRANSLATIONS = {
     "footer.rights": "Alle Rechte vorbehalten",
     "footer.developedBy": "Website entwickelt von",
 
-    "banner.vacation": "Studio vom 22. bis 28. September geschlossen. Die letzten Termine vor der Schliessung sind schnell weg: sichere dir jetzt deinen Platz — schreib oder ruf uns an!"
+    "banner.vacation": "Studio vom 22. bis 28. September geschlossen. Die letzten Termine vor der Schliessung sind schnell weg: sichere dir jetzt deinen Platz — schreib oder ruf uns an!",
+
+    "xmas.label": "Weihnachtsgutscheine",
+    "xmas.banner": "Weihnachtsgutscheine: Den Betrag wählst du!",
+    "xmas.bannerCta": "Entdecken",
+    "xmas.close": "Schliessen",
+
+    "gift.eyebrow": "Weihnachtsspecial",
+    "gift.titleA": "Gutscheine",
+    "gift.titleB": "zum Verschenken",
+    "gift.lead": "Das Weihnachtsgeschenk, das Spuren hinterlässt.",
+    "gift.text": "Schenk ein Tattoo oder ein Piercing bei Ondus: Den Betrag des Gutscheins wählst du, ganz ohne Einschränkungen. Wer ihn bekommt, entscheidet selbst – um den Rest kümmern wir uns.",
+    "gift.f1": "Betrag nach Wahl, ohne Einschränkungen",
+    "gift.f2": "Gültig für Tattoos oder Piercings",
+    "gift.f3": "Gutschein im Weihnachtsdesign, bereit für unter den Baum",
+    "gift.order": "Per WhatsApp bestellen",
+    "gift.insta": "Schreib uns auf Instagram",
+    "gift.waText": "Hallo Ondus! Ich hätte gerne einen Weihnachtsgutschein 🎁",
+    "gift.countdown": "Noch bis Weihnachten",
+    "gift.days": "Tage",
+    "gift.hours": "Std",
+    "gift.minutes": "Min",
+    "gift.seconds": "Sek",
+    "gift.cardTitle": "Gutschein",
+    "gift.cardRibbon": "Für Tattoos oder Piercings",
+    "gift.cardChoice": "Betrag nach Wahl",
+    "gift.cardLabel": "Weihnachtsgutschein von Ondus Tattoo für Tattoos oder Piercings, Betrag nach Wahl",
+    "gift.popupTitle": "Das Weihnachtsgeschenk, das Spuren hinterlässt",
+    "gift.popupText": "Schenk ein Tattoo oder ein Piercing: Den Betrag wählst du.",
+    "gift.popupMore": "Mehr erfahren"
   },
 
   fr: {
@@ -541,6 +628,35 @@ const TRANSLATIONS = {
     "footer.rights": "Tous droits réservés",
     "footer.developedBy": "Site développé par",
 
-    "banner.vacation": "Studio fermé du 22 au 28 septembre. Les dernières places avant la fermeture partent vite : réserve ton rendez-vous maintenant — écris-nous ou appelle-nous !"
+    "banner.vacation": "Studio fermé du 22 au 28 septembre. Les dernières places avant la fermeture partent vite : réserve ton rendez-vous maintenant — écris-nous ou appelle-nous !",
+
+    "xmas.label": "Bons cadeaux de Noël",
+    "xmas.banner": "Bons cadeaux de Noël : c'est toi qui choisis le montant !",
+    "xmas.bannerCta": "Découvrir",
+    "xmas.close": "Fermer",
+
+    "gift.eyebrow": "Spécial Noël",
+    "gift.titleA": "Bons",
+    "gift.titleB": "cadeaux",
+    "gift.lead": "Le cadeau de Noël qui laisse sa marque.",
+    "gift.text": "Offre un tatouage ou un piercing chez Ondus : c'est toi qui choisis le montant du bon, sans contraintes. La personne qui le reçoit décide ce qu'elle veut se faire, et on s'occupe du reste.",
+    "gift.f1": "Montant au choix, sans contraintes",
+    "gift.f2": "Valable pour tatouages ou piercings",
+    "gift.f3": "Bon aux couleurs de Noël, prêt à glisser sous le sapin",
+    "gift.order": "Commander sur WhatsApp",
+    "gift.insta": "Écris-nous sur Instagram",
+    "gift.waText": "Salut Ondus ! J'aimerais un bon cadeau de Noël 🎁",
+    "gift.countdown": "Noël dans",
+    "gift.days": "jours",
+    "gift.hours": "h",
+    "gift.minutes": "min",
+    "gift.seconds": "s",
+    "gift.cardTitle": "Bon cadeau",
+    "gift.cardRibbon": "Pour tatouages ou piercings",
+    "gift.cardChoice": "Montant au choix",
+    "gift.cardLabel": "Bon cadeau de Noël Ondus Tattoo pour tatouages ou piercings, montant au choix",
+    "gift.popupTitle": "Le cadeau de Noël qui laisse sa marque",
+    "gift.popupText": "Offre un tatouage ou un piercing : c'est toi qui choisis le montant.",
+    "gift.popupMore": "En savoir plus"
   }
 };

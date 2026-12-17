@@ -10,35 +10,53 @@
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Things that must wait for the intro to be gone (e.g. the gift popup)
+  let introDone = false;
+  const afterIntro = [];
+  function whenIntroDone(fn) {
+    if (introDone) fn();
+    else afterIntro.push(fn);
+  }
+
   function endIntro() {
-    if (!intro) return;
-    intro.classList.add("is-done");
+    if (introDone) return;
+    introDone = true;
+    if (intro) intro.classList.add("is-done");
     document.documentElement.classList.remove("intro-active");
+    afterIntro.splice(0).forEach((fn) => fn());
   }
 
-  if (intro) {
-    if (reduceMotion) {
-      endIntro();
-    } else {
-      // The intro plays via CSS; remove it when its exit animation finishes,
-      // with a safety timeout in case the animationend event doesn't fire.
-      let ended = false;
-      const finish = () => { if (!ended) { ended = true; endIntro(); } };
-      intro.addEventListener("animationend", (e) => {
-        if (e.target === intro) finish();
-      });
-      // Click anywhere to skip
-      intro.addEventListener("click", finish);
-      // Safety net (CSS timeline ends around 3.2s)
-      setTimeout(finish, 4000);
-    }
+  if (intro && !reduceMotion) {
+    // The intro plays via CSS; remove it when its exit animation finishes,
+    // with a safety timeout in case the animationend event doesn't fire.
+    intro.addEventListener("animationend", (e) => {
+      if (e.target === intro) endIntro();
+    });
+    // Click anywhere to skip
+    intro.addEventListener("click", endIntro);
+    // Safety net (CSS timeline ends around 3.2s)
+    setTimeout(endIntro, 4000);
   } else {
-    document.documentElement.classList.remove("intro-active");
+    endIntro();
   }
 
-  /* ---- ALERT BANNER (avviso ferie) ---- */
-  const alertBanner = document.getElementById("alertBanner");
-  const alertBannerClose = document.getElementById("alertBannerClose");
+  /* ---- PROMO A TEMPO (data-until) ----
+     Elements with data-until="YYYY-MM-DDTHH:MM:SS" (visitor's local time)
+     are removed from that moment on, so a promo ends without a new deploy.
+     Runs before the banner and the language setup below. */
+  const nowMs = Date.now();
+  document.querySelectorAll("[data-until]").forEach((el) => {
+    const end = new Date(el.dataset.until).getTime();
+    if (!isNaN(end) && nowMs >= end) el.remove();
+  });
+
+  /* ---- ALERT BANNER (avviso ferie / promo) ----
+     One banner at a time: the first one in the page wins, so a closure
+     notice (placed above) hides the Christmas promo banner. */
+  const banners = document.querySelectorAll(".alert-banner");
+  banners.forEach((b, i) => { if (i > 0) b.remove(); });
+  const alertBanner = banners[0] || null;
+  const alertBannerClose = alertBanner && alertBanner.querySelector(".alert-banner__close");
 
   function syncBannerHeight() {
     if (!alertBanner) return;
@@ -112,6 +130,14 @@
       if (dict[key]) el.setAttribute("aria-label", dict[key]);
     });
 
+    // WhatsApp links with a pre-filled message in the visitor's language
+    document.querySelectorAll("[data-wa-text]").forEach((el) => {
+      const key = el.getAttribute("data-wa-text");
+      if (dict[key]) {
+        el.href = el.href.split("?")[0] + "?text=" + encodeURIComponent(dict[key]);
+      }
+    });
+
     if (langLabel) langLabel.textContent = lang.toUpperCase();
     if (langList) {
       langList.querySelectorAll("li").forEach((li) => {
@@ -148,6 +174,149 @@
     if (stored && TRANSLATIONS[stored]) savedLang = stored;
   } catch (e) {}
   applyLanguage(savedLang);
+
+  /* ---- BUONI REGALO DI NATALE ----
+     Section #buoni-regalo + popup #giftModal (see "PROMO NATALE" in
+     index.html). Both are gone after their data-until date. */
+  const giftSection = document.getElementById("buoni-regalo");
+  const giftModal = document.getElementById("giftModal");
+
+  if (giftModal && !giftSection) giftModal.remove();
+
+  if (giftSection) {
+    // The popup shows a copy of the section's voucher card
+    const giftSlot = giftModal && giftModal.querySelector(".gift-modal__card");
+    const giftCard = giftSection.querySelector(".voucher");
+    if (giftSlot && giftCard) giftSlot.appendChild(giftCard.cloneNode(true));
+
+    // Amount on the card cycles through a few values: any amount is possible
+    const AMOUNTS = ["50.–", "100.–", "150.–", "200.–", "300.–"];
+    const voucherNums = document.querySelectorAll(".voucher__num");
+    if (voucherNums.length && !reduceMotion) {
+      let amountIdx = 0;
+      setInterval(() => {
+        if (document.hidden) return; // background tab: nothing to show
+        amountIdx = (amountIdx + 1) % AMOUNTS.length;
+        voucherNums.forEach((n) => {
+          n.textContent = AMOUNTS[amountIdx];
+          n.classList.remove("is-tick");
+          void n.offsetWidth; // restart the CSS animation
+          n.classList.add("is-tick");
+        });
+      }, 1800);
+    }
+
+    // Countdown to Christmas Eve midnight (= the section's data-until)
+    const countdown = document.getElementById("giftCountdown");
+    const countdownEnd = new Date(giftSection.dataset.until).getTime();
+    if (countdown && !isNaN(countdownEnd)) {
+      const cd = {};
+      countdown.querySelectorAll("[data-cd]").forEach((el) => { cd[el.dataset.cd] = el; });
+      const pad = (n) => String(n).padStart(2, "0");
+      const tickCountdown = () => {
+        const left = Math.max(0, countdownEnd - Date.now());
+        const s = Math.floor(left / 1000);
+        if (cd.d) cd.d.textContent = Math.floor(s / 86400);
+        if (cd.h) cd.h.textContent = pad(Math.floor(s / 3600) % 24);
+        if (cd.m) cd.m.textContent = pad(Math.floor(s / 60) % 60);
+        if (cd.s) cd.s.textContent = pad(s % 60);
+        return left > 0;
+      };
+      if (tickCountdown()) {
+        const cdTimer = setInterval(() => { if (!tickCountdown()) clearInterval(cdTimer); }, 1000);
+      }
+    }
+
+    // Falling snow, only drawn when motion is welcome and only animated on screen
+    if (!reduceMotion) {
+      document.querySelectorAll(".snow").forEach((box) => {
+        const count = parseInt(box.dataset.flakes, 10) || 40;
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement("i");
+          const size = (2 + Math.random() * 4).toFixed(1);
+          flake.style.cssText =
+            "left:" + (Math.random() * 100).toFixed(1) + "%;" +
+            "width:" + size + "px;height:" + size + "px;" +
+            "opacity:" + (0.35 + Math.random() * 0.55).toFixed(2) + ";" +
+            "animation-duration:" + (9 + Math.random() * 9).toFixed(1) + "s," + (2.5 + Math.random() * 3).toFixed(1) + "s;" +
+            "animation-delay:-" + (Math.random() * 18).toFixed(1) + "s,-" + (Math.random() * 3).toFixed(1) + "s";
+          box.appendChild(flake);
+        }
+      });
+      if ("IntersectionObserver" in window) {
+        const snowIO = new IntersectionObserver((entries) => {
+          entries.forEach((e) => e.target.classList.toggle("is-paused", !e.isIntersecting));
+        });
+        snowIO.observe(giftSection.querySelector(".snow"));
+      }
+    }
+
+    // Popup: once per browser session, shortly after the intro
+    if (giftModal) {
+      const POPUP_KEY = "ondus_gift_popup";
+      let lastFocus = null;
+      let hideTimer = 0;
+
+      const isOpen = () => giftModal.classList.contains("open");
+
+      const openGift = () => {
+        clearTimeout(hideTimer);
+        lastFocus = document.activeElement;
+        giftModal.hidden = false;
+        void giftModal.offsetWidth; // let the opening transition run
+        giftModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        const closeBtn = giftModal.querySelector(".gift-modal__close");
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+        try { sessionStorage.setItem(POPUP_KEY, "1"); } catch (e) {}
+      };
+
+      const closeGift = () => {
+        if (!isOpen()) return;
+        giftModal.classList.remove("open");
+        document.body.style.overflow = "";
+        hideTimer = setTimeout(() => { giftModal.hidden = true; }, 400);
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      };
+
+      giftModal.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]")) closeGift();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!isOpen()) return;
+        if (e.key === "Escape") { closeGift(); return; }
+        if (e.key !== "Tab") return;
+        // Keep keyboard focus inside the popup
+        const focusables = giftModal.querySelectorAll("a[href], button");
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      let alreadySeen = false;
+      try { alreadySeen = sessionStorage.getItem(POPUP_KEY) === "1"; } catch (e) {}
+
+      if (!alreadySeen) {
+        whenIntroDone(() => {
+          setTimeout(() => {
+            // Not on top of an open menu or lightbox, and not when the
+            // visitor is already looking at the gift section.
+            if (document.body.style.overflow === "hidden") return;
+            const r = giftSection.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) return;
+            openGift();
+          }, 1200);
+        });
+      }
+    }
+  }
 
   /* ---- THIRD-PARTY MAPS: LOAD ONLY AFTER CLICK ---- */
   document.querySelectorAll("[data-map-src]").forEach((mapBox) => {

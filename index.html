@@ -83,6 +83,29 @@
   </aside>
   BANNER:CLOSE -->
 
+  <!--
+    ============================================
+    PROMO NATALE — BUONI REGALO  [ATTIVO fino al 24.12.2026]
+    Tre blocchi fra i marker "XMAS:OPEN" / "XMAS:CLOSE": questo banner,
+    la sezione #buoni-regalo (dopo il marquee) e il popup #giftModal
+    (in fondo, prima del lightbox).
+    Spariscono da soli il 25 dicembre a mezzanotte: lo decide l'attributo
+    data-until su ognuno dei tre (vedi "PROMO A TEMPO" in js/script.js).
+    Per toglierli prima, commenta i tre blocchi come il banner ferie.
+    Se il banner ferie qui sopra e' attivo, vince lui: questo non compare.
+    ============================================
+  -->
+  <!-- XMAS:OPEN -->
+  <aside class="alert-banner alert-banner--xmas" id="xmasBanner" data-until="2026-12-25T00:00:00" data-i18n-aria="xmas.label" aria-label="Buoni regalo di Natale">
+    <div class="alert-banner__inner">
+      <svg class="alert-banner__gift" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8S10.5 3 8 3.6C5.8 4.1 6.6 8 12 8zM12 8s1.5-5 4-4.4C18.2 4.1 17.4 8 12 8z"/></svg>
+      <p class="alert-banner__text" data-i18n="xmas.banner">Buoni regalo di Natale: il valore lo scegli tu!</p>
+      <a href="#buoni-regalo" class="alert-banner__cta" data-i18n="xmas.bannerCta">Scopri</a>
+      <button class="alert-banner__close" type="button" data-i18n-aria="xmas.close" aria-label="Chiudi">✕</button>
+    </div>
+  </aside>
+  <!-- XMAS:CLOSE -->
+
   <!-- NAVIGATION -->
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -154,6 +177,132 @@
       <span>✦ TATTOO</span><span>✦ PIERCING</span><span>✦ SCARIFICATIONS</span><span>✦ REMOVALS</span><span>✦ SINCE ALWAYS</span><span>✦ VEZIA / LUGANO</span>
     </div>
   </div>
+
+  <!-- BUONI REGALO DI NATALE: vedi il commento "PROMO NATALE" in cima alla pagina.
+       La card del buono (.voucher) e' disegnata in HTML/CSS/SVG: il popup ne usa una copia.
+       L'importo al centro scorre fra alcuni valori (AMOUNTS in js/script.js). -->
+  <!-- XMAS:OPEN -->
+  <section class="gift" id="buoni-regalo" data-until="2026-12-25T00:00:00" aria-labelledby="giftTitle">
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff5a5f"/><stop offset=".45" stop-color="#d0141c"/><stop offset="1" stop-color="#6e050a"/>
+        </linearGradient>
+        <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e2b04f"/><stop offset="1" stop-color="#9c6b1a"/>
+        </linearGradient>
+      </defs>
+      <symbol id="i-flake" viewBox="-12 -12 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path id="i-flake-arm" d="M0 0V-10.5M-3 -9 0 -6.2 3 -9M-2.2 -4.6 0 -2.8 2.2 -4.6"/>
+          <use href="#i-flake-arm" transform="rotate(60)"/>
+          <use href="#i-flake-arm" transform="rotate(120)"/>
+          <use href="#i-flake-arm" transform="rotate(180)"/>
+          <use href="#i-flake-arm" transform="rotate(240)"/>
+          <use href="#i-flake-arm" transform="rotate(300)"/>
+        </g>
+      </symbol>
+      <symbol id="i-bow" viewBox="0 0 200 124">
+        <path fill="url(#g-red)" d="M94 50C84 72 72 94 58 120L73 113L79 124C90 100 98 76 104 54Z"/>
+        <path fill="url(#g-red)" d="M106 50C116 72 128 94 142 120L127 113L121 124C110 100 102 76 96 54Z"/>
+        <path fill="url(#g-red)" d="M100 44C80 6 26 0 20 30C16 54 60 62 100 44Z"/>
+        <path fill="url(#g-red)" d="M100 44C120 6 174 0 180 30C184 54 140 62 100 44Z"/>
+        <path fill="#5c0408" opacity=".55" d="M100 44C82 24 50 18 36 30C48 26 76 30 100 44ZM100 44C118 24 150 18 164 30C152 26 124 30 100 44Z"/>
+        <path fill="none" stroke="#ffd6d6" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round" d="M34 16C52 8 74 14 90 32M166 16C148 8 126 14 110 32"/>
+        <rect x="87" y="30" width="26" height="28" rx="9" fill="url(#g-red)" stroke="#5c0408" stroke-opacity=".5"/>
+      </symbol>
+      <symbol id="i-pine" viewBox="0 2 132 50">
+        <path fill="none" stroke="#3b2a1a" stroke-width="2.2" stroke-linecap="round" d="M2 34Q60 30 128 14"/>
+        <path fill="none" stroke="#173d26" stroke-width="2" stroke-linecap="round" d="M6.7 33.7l11.9 -17.8M6.7 33.7l15.1 15.2M10.9 33.3l10.5 -18.1M10.9 33.3l14 15.5M15.2 32.9l12.2 -16.3M15.2 32.9l13.6 15.2M19.6 32.5l10.2 -17M19.6 32.5l11.9 15.9M23.9 32.1l9 -17.1M23.9 32.1l11.2 15.8M28.3 31.6l7.3 -17.4M28.3 31.6l14 12.6M32.7 31.1l10.2 -15.2M32.7 31.1l13.5 12.4M37.2 30.6l9.7 -14.9M37.2 30.6l11.8 13.3M41.7 30l8 -15.3M41.7 30l13 11.3M46.1 29.4l7.2 -15.1M46.1 29.4l11.7 12M50.7 28.8l7.6 -14.3M50.7 28.8l11.8 11.2M55.2 28.1l8 -13.5M55.2 28.1l10.7 11.5M59.8 27.4l6.1 -13.9M59.8 27.4l11.2 10.3M64.4 26.7l6.8 -13M64.4 26.7l9.7 11M69 25.9l7.6 -11.9M69 25.9l9.6 10.4M73.7 25.1l4.8 -12.8M73.7 25.1l10.1 9.1M78.4 24.3l5.4 -11.9M78.4 24.3l9.5 9M83.1 23.5l5.4 -11.4M83.1 23.5l8.7 9.1M87.8 22.6l4.7 -11.1M87.8 22.6l7.7 9.3M92.6 21.7l5.1 -10.4M92.6 21.7l8.1 8.3M97.4 20.7l5.3 -9.7M97.4 20.7l8.7 6.7M102.2 19.7l5.1 -9.2M102.2 19.7l8.1 6.6M107 18.7l4.9 -8.7M107 18.7l7.4 6.6M111.9 17.7l3.1 -8.9M111.9 17.7l6.4 6.9M116.8 16.6l3.8 -8.1M116.8 16.6l6.1 6.5M121.7 15.5l3.8 -7.5M121.7 15.5l6.6 5.2"/>
+        <path fill="none" stroke="#2f6b41" stroke-width="1.5" stroke-linecap="round" d="M6.7 33.7l11.1 -13M6.7 33.7l14.4 9.3M10.9 33.3l12.5 -11.1M10.9 33.3l13.1 10.4M15.2 32.9l12.1 -11M15.2 32.9l13.8 8.7M19.6 32.5l11.6 -10.9M19.6 32.5l13.2 8.8M23.9 32.1l10 -11.9M23.9 32.1l12.6 9M28.3 31.6l8.8 -12.2M28.3 31.6l12.5 8.4M32.7 31.1l10 -10.7M32.7 31.1l11.1 9.5M37.2 30.6l8.8 -11.2M37.2 30.6l11.8 8M41.7 30l9.9 -9.7M41.7 30l11.8 7.2M46.1 29.4l8.9 -10M46.1 29.4l10.8 7.9M50.7 28.8l7.4 -10.7M50.7 28.8l10.3 7.9M55.2 28.1l7.8 -9.9M55.2 28.1l9.7 8M59.8 27.4l6.4 -10.3M59.8 27.4l10.6 5.9M64.4 26.7l7.9 -8.6M64.4 26.7l9.8 6.5M69 25.9l6.3 -9.4M69 25.9l9.3 6.4M73.7 25.1l6.2 -9M73.7 25.1l9 6.2M78.4 24.3l5.6 -8.9M78.4 24.3l8.2 6.6M83.1 23.5l6.8 -7.4M83.1 23.5l8.2 5.8M87.8 22.6l5.1 -8.2M87.8 22.6l8.4 4.7M92.6 21.7l6.2 -6.8M92.6 21.7l7.9 4.8M97.4 20.7l5.9 -6.6M97.4 20.7l7.2 5.1M102.2 19.7l5 -6.7M102.2 19.7l6.8 5M107 18.7l4.5 -6.6M107 18.7l6.4 4.7M111.9 17.7l4.6 -6M111.9 17.7l6.6 3.7M116.8 16.6l3.4 -6.3M116.8 16.6l6.4 3.1M121.7 15.5l4.1 -5.3M121.7 15.5l5.8 3.4"/>
+        <g fill="#f5f2ec" opacity=".9"><ellipse cx="8.3" cy="24.6" rx="4.4" ry="1.7" transform="rotate(-3.9 8.3 24.6)"/><ellipse cx="12.4" cy="20.4" rx="2.7" ry="0.9" transform="rotate(10.4 12.4 20.4)"/><ellipse cx="21.5" cy="21.9" rx="3.4" ry="1.7" transform="rotate(-4.5 21.5 21.9)"/><ellipse cx="26.1" cy="36" rx="1.7" ry="1"/><ellipse cx="31.6" cy="19.1" rx="3.7" ry="1.5" transform="rotate(1.6 31.6 19.1)"/><ellipse cx="40" cy="18.9" rx="3.4" ry="2.1" transform="rotate(-18 40 18.9)"/><ellipse cx="53.4" cy="22.9" rx="5.5" ry="2.1" transform="rotate(-22.7 53.4 22.9)"/><ellipse cx="61" cy="24.7" rx="3.4" ry="2" transform="rotate(-29.4 61 24.7)"/><ellipse cx="62.8" cy="21.8" rx="2.1" ry="0.9" transform="rotate(-25.3 62.8 21.8)"/><ellipse cx="68.2" cy="33.4" rx="1.4" ry="0.8"/><ellipse cx="72.9" cy="22.2" rx="3.2" ry="1.2" transform="rotate(13.7 72.9 22.2)"/><ellipse cx="81.9" cy="19.2" rx="3.4" ry="1.6" transform="rotate(14.1 81.9 19.2)"/><ellipse cx="86.3" cy="18.3" rx="1.8" ry="0.8" transform="rotate(-23.7 86.3 18.3)"/><ellipse cx="101.6" cy="15.8" rx="3.3" ry="1.5" transform="rotate(-28.8 101.6 15.8)"/><ellipse cx="102" cy="22.8" rx="2" ry="1.1"/><ellipse cx="113" cy="15.1" rx="2.9" ry="1.3" transform="rotate(-16.1 113 15.1)"/></g>
+      </symbol>
+      <symbol id="i-giftbox" viewBox="0 0 64 64">
+        <rect x="7" y="26" width="50" height="36" fill="#141210" stroke="#c99a45" stroke-width="1"/>
+        <use href="#i-flake" x="11" y="33" width="10" height="10" color="#d9a441"/>
+        <use href="#i-flake" x="43" y="42" width="9" height="9" color="#d9a441"/>
+        <use href="#i-flake" x="14" y="50" width="7" height="7" color="#d9a441"/>
+        <rect x="28" y="26" width="8" height="36" fill="url(#g-red)"/>
+        <rect x="4" y="19" width="56" height="9" fill="#1b1815" stroke="#c99a45" stroke-width="1"/>
+        <rect x="28" y="19" width="8" height="9" fill="url(#g-red)"/>
+        <path fill="#f3f0ea" opacity=".92" d="M4 20c4-3 8-2 12-1 5-3 11-2 16 0 5-2 11-3 16 0 4-1 9-2 12 1v2H4z"/>
+        <path fill="url(#g-red)" d="M32 19C26 6 14 6 16 14C17 19 25 20 32 19ZM32 19C38 6 50 6 48 14C47 19 39 20 32 19Z"/>
+        <circle cx="32" cy="18" r="3" fill="#a10d14"/>
+      </symbol>
+    </svg>
+
+    <div class="snow" aria-hidden="true"></div>
+
+    <div class="section__inner gift__grid">
+      <header class="gift__header reveal">
+        <span class="eyebrow" data-i18n="gift.eyebrow">Speciale Natale</span>
+        <h2 class="section__title" id="giftTitle">
+          <span data-i18n="gift.titleA">Buoni</span>
+          <span class="italic" data-i18n="gift.titleB">regalo</span>
+        </h2>
+      </header>
+
+      <div class="gift__visual reveal">
+        <div class="voucher" role="img" data-i18n-aria="gift.cardLabel" aria-label="Buono regalo di Natale Ondus Tattoo per tatuaggi o piercing, valore a tua scelta">
+          <div class="voucher__inner" aria-hidden="true">
+            <span class="voucher__band"></span>
+            <svg class="voucher__pine voucher__pine--l"><use href="#i-pine"/></svg>
+            <svg class="voucher__pine voucher__pine--r"><use href="#i-pine"/></svg>
+            <span class="voucher__bauble voucher__bauble--l"><svg><use href="#i-flake"/></svg></span>
+            <span class="voucher__bauble voucher__bauble--r"><svg><use href="#i-flake"/></svg></span>
+            <svg class="voucher__bow"><use href="#i-bow"/></svg>
+            <svg class="voucher__box voucher__box--l"><use href="#i-giftbox"/></svg>
+            <svg class="voucher__box voucher__box--r"><use href="#i-giftbox"/></svg>
+
+            <div class="voucher__body">
+              <p class="voucher__brand">Ondus Tattoo</p>
+              <p class="voucher__title" data-i18n="gift.cardTitle">Buono regalo</p>
+              <div class="voucher__amount">
+                <svg class="voucher__flake"><use href="#i-flake"/></svg>
+                <span class="voucher__line"></span>
+                <span class="voucher__value"><small>CHF</small><span class="voucher__num">50.–</span></span>
+                <span class="voucher__line"></span>
+                <svg class="voucher__flake"><use href="#i-flake"/></svg>
+              </div>
+              <p class="voucher__ribbon"><span data-i18n="gift.cardRibbon">Per tatuaggi o piercing</span></p>
+              <p class="voucher__choice" data-i18n="gift.cardChoice">Valore a tua scelta</p>
+              <p class="voucher__contacts">@ondus.tattoo · 079 211 87 94</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gift__body reveal">
+        <p class="gift__lead" data-i18n="gift.lead">Il regalo di Natale che lascia il segno.</p>
+        <p class="gift__text" data-i18n="gift.text">Regala un tatuaggio o un piercing da Ondus: il valore del buono lo scegli tu, senza vincoli. Chi lo riceve decide cosa farsi, al resto pensiamo noi.</p>
+
+        <ul class="gift__points">
+          <li><svg aria-hidden="true"><use href="#i-flake"/></svg><span data-i18n="gift.f1">Valore a tua scelta, senza vincoli</span></li>
+          <li><svg aria-hidden="true"><use href="#i-flake"/></svg><span data-i18n="gift.f2">Valido per tatuaggi o piercing</span></li>
+          <li><svg aria-hidden="true"><use href="#i-flake"/></svg><span data-i18n="gift.f3">Buono a tema natalizio, pronto da mettere sotto l'albero</span></li>
+        </ul>
+
+        <div class="gift__ctas">
+          <a href="https://wa.me/41792118794" data-wa-text="gift.waText" target="_blank" rel="noopener" class="btn btn--gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.04h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+            <span data-i18n="gift.order">Ordina su WhatsApp</span>
+          </a>
+          <a href="https://www.instagram.com/ondus.tattoo" target="_blank" rel="noopener" class="btn btn--ghost" data-i18n="gift.insta">Scrivici su Instagram</a>
+        </div>
+
+        <div class="gift__countdown" id="giftCountdown">
+          <span class="gift__countdown-label" data-i18n="gift.countdown">Natale è tra</span>
+          <div class="gift__countdown-units">
+            <span><strong data-cd="d">–</strong><small data-i18n="gift.days">giorni</small></span>
+            <span><strong data-cd="h">–</strong><small data-i18n="gift.hours">ore</small></span>
+            <span><strong data-cd="m">–</strong><small data-i18n="gift.minutes">min</small></span>
+            <span><strong data-cd="s">–</strong><small data-i18n="gift.seconds">sec</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- XMAS:CLOSE -->
 
   <!-- STUDIO / ABOUT -->
   <section class="studio section" id="studio">
@@ -634,6 +783,29 @@
       </div>
     </div>
   </footer>
+
+  <!-- POPUP BUONI REGALO: una volta per sessione, poco dopo l'intro.
+       La card del buono viene copiata qui da #buoni-regalo (js/script.js). -->
+  <!-- XMAS:OPEN -->
+  <div class="gift-modal" id="giftModal" data-until="2026-12-25T00:00:00" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle" hidden>
+    <div class="gift-modal__backdrop" data-close></div>
+    <div class="gift-modal__panel">
+      <div class="snow" aria-hidden="true" data-flakes="22"></div>
+      <button class="gift-modal__close" type="button" data-close data-i18n-aria="xmas.close" aria-label="Chiudi">✕</button>
+      <div class="gift-modal__card"></div>
+      <span class="gift-modal__eyebrow" data-i18n="gift.eyebrow">Speciale Natale</span>
+      <h2 class="gift-modal__title" id="giftModalTitle" data-i18n="gift.popupTitle">Il regalo di Natale che lascia il segno</h2>
+      <p class="gift-modal__text" data-i18n="gift.popupText">Regala un tatuaggio o un piercing: il valore del buono lo scegli tu.</p>
+      <div class="gift-modal__ctas">
+        <a href="https://wa.me/41792118794" data-wa-text="gift.waText" target="_blank" rel="noopener" class="btn btn--gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.04h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+          <span data-i18n="gift.order">Ordina su WhatsApp</span>
+        </a>
+        <a href="#buoni-regalo" class="gift-modal__more" data-close data-i18n="gift.popupMore">Scopri di più</a>
+      </div>
+    </div>
+  </div>
+  <!-- XMAS:CLOSE -->
 
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
